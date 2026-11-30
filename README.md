@@ -2,7 +2,14 @@
 
 ## Setup
 
-From a Linux terminal, load Python and create the virtual environment:
+Clone `zdm` into the location used by the install command:
+
+```bash
+mkdir -p ~/cosmic-strings
+git clone https://github.com/FRBs/zdm.git ~/cosmic-strings/zdm
+```
+
+Create the virtual environment and install `zdm` and the simulator dependencies:
 
 ```bash
 module load python/3.12.4
@@ -10,11 +17,6 @@ python --version  # Confirm it reports 3.12.4
 python -m venv ~/envs/zdm
 source ~/envs/zdm/bin/activate
 python -m pip install --upgrade pip
-```
-
-Install the local `zdm` checkout and the simulator's scientific dependencies:
-
-```bash
 python -m pip install -e ~/cosmic-strings/zdm
 python -m pip install numpy pandas scipy
 ```
@@ -26,7 +28,8 @@ module load python/3.12.4
 source ~/envs/zdm/bin/activate
 ```
 
-`module load` is for systems that use environment modules; omit it if Python 3.12.4 is already available directly.
+`module load` is for systems that use environment modules; omit it if Python
+3.12.4 is already available directly.
 
 ## Scripts
 
@@ -50,4 +53,4 @@ Performs a simulation and searches for the wake using the permutation test.
 
 ## Notebook
 
-`notebooks/wake_analysis.ipynb` contains wake analysis.
+`notebooks/wake_analysis.ipynb` contains a demo for the wake simulation and analysis.

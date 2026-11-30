@@ -173,7 +173,7 @@ class FRBCosmicStringWakeSimulation:
         rng = np.random.default_rng(seed)
         state = loading.set_state(alpha_method=1)
         _, grids = loading.surveys_and_grids(
-            survey_names=[survey_name], init_state=state, repeaters=False
+            survey_names=[survey_name], init_state=state, repeaters=False, sdir=Path(loading.__file__).resolve().parent / "data" / "Surveys"
         )
         grid = grids[0]
         rates = np.nan_to_num(
